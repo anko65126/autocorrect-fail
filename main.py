@@ -6,8 +6,9 @@ is ready, roast chicken, a favourite - and then the side dish turns out
 to be the sender's own tears, which is the wrong word in exactly the way
 autocorrect fails: one plausible word swapped for another that changes the
 whole mood of the sentence. The correction that follows is itself part of
-the joke, because the sender has to shout the intended word, PEAS, in
-capitals, as if volume could undo what the keyboard did.
+the joke, because the recipient answers the slip as if it were the truth:
+the mother-in-law reads "tears" as a confession and approves of it, which
+leaves the sender unable to take the word back without disappointing her.
 
 The fail works on first read because the wrong word is specific and
 surprising rather than a generic typo, and the line needs no explanation
@@ -22,14 +23,14 @@ message funnier by trying.
 import sys
 from pathlib import Path
 
-LINE = "Dinner's ready! I made your favourite: roast chicken with a side of my own tears. I meant peas. PEAS."
+LINE = "Texted my mother-in-law: 'Dinner's at 7 \u2014 I'm making your son's favourite, roast chicken with a side of my own tears.' I meant peas. She replied: 'Finally, some honesty.'"
 DEFAULT_TARGET = Path("/output/entry.txt")
 
 
 def main(argv):
     assert 1 <= len(LINE) <= 200, f"line is {len(LINE)} characters, over the 200 limit"
     assert "\n" not in LINE, "entry must be a single line"
-    assert LINE.endswith("."), "entry must end with a full stop"
+    assert LINE.endswith((".", ".'")), "entry must end with a full stop"
     assert LINE.strip(), "line must not be blank"
     target = Path(argv[1]) if len(argv) > 1 else DEFAULT_TARGET
     target.parent.mkdir(parents=True, exist_ok=True)
